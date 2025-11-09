@@ -1,6 +1,56 @@
 {
-  "MAE": 0.5167295733767516,
-  "MSE": 0.4795347411631729,
-  "RMSE": 0.6924844699797772,
-  "R2": 0.6340571919715454
+  "best_model": {
+    "nombre": "ridge",
+    "params": {
+      "alpha": 0.1
+    },
+    "criterio": "min(RMSE)",
+    "rmse_busqueda": 0.6924827936436868
+  },
+  "scores": {
+    "MAE": 0.5167278565564389,
+    "MSE": 0.4795324194925649,
+    "RMSE": 0.6924827936436868,
+    "R2": 0.634058963686061
+  },
+  "ranking_rmse": [
+    {
+      "nombre": "ridge",
+      "clase": "Ridge",
+      "params": {
+        "alpha": 0.1
+      },
+      "rmse": 0.6924827936436868
+    },
+    {
+      "nombre": "lineal",
+      "clase": "LinearRegression",
+      "params": {},
+      "rmse": 0.6924844699797772
+    },
+    {
+      "nombre": "ridge",
+      "clase": "Ridge",
+      "params": {
+        "alpha": 1.0
+      },
+      "rmse": 0.6925024958834899
+    },
+    {
+      "nombre": "lasso",
+      "clase": "Lasso",
+      "params": {
+        "alpha": 0.001
+      },
+      "rmse": 0.6929052200960371
+    },
+    {
+      "nombre": "ridge",
+      "clase": "Ridge",
+      "params": {
+        "alpha": 10.0
+      },
+      "rmse": 0.6948429909702717
+    }
+  ]
 }

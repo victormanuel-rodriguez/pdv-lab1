@@ -26,8 +26,8 @@ stages:
       size: 4066516
     - path: src/entrenamiento.py
       hash: md5
-      md5: c1b75d866850f8138870342a42b286c8
-      size: 1268
+      md5: 3df91f791ba37a725874affc060a3fc5
+      size: 3094
     params:
       params.yaml:
         division.random_state: 42
@@ -38,8 +38,8 @@ stages:
     outs:
     - path: models/modelo.pkl
       hash: md5
-      md5: dca5b8d9617ea6dbb2f818b59dc20c3e
-      size: 530880
+      md5: b6bd4d4826b0ae5e7ed301173fad112a
+      size: 531182
   evaluate:
     cmd: python src/evaluacion.py
     deps:
@@ -49,12 +49,12 @@ stages:
       size: 4066516
     - path: models/modelo.pkl
       hash: md5
-      md5: dca5b8d9617ea6dbb2f818b59dc20c3e
-      size: 530880
+      md5: b6bd4d4826b0ae5e7ed301173fad112a
+      size: 531182
     - path: src/evaluacion.py
       hash: md5
-      md5: 10278e2ad23b8ebf4f70768c84c98e85
-      size: 1024
+      md5: ad95440fbb7a096582a3933ca29447b8
+      size: 1312
     params:
       params.yaml:
         objetivo.nombre: MedHouseVal
@@ -62,5 +62,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 361c21e34f199f2177c4115861317b6d
-      size: 123
+      md5: cd53434e5a0bd45559e352e02f5d01d3
+      size: 1081

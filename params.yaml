@@ -13,3 +13,18 @@ division:
 
 modelo:
   tipo: lineal
+
+automl:
+  objetivo_metric: rmse
+  modelos:
+    - nombre: lineal
+      clase: LinearRegression
+      params: {}
+    - nombre: ridge
+      clase: Ridge
+      params:
+        alpha: [0.1, 1.0, 10.0]
+    - nombre: lasso
+      clase: Lasso
+      params:
+        alpha: [0.001, 0.01, 0.1]
