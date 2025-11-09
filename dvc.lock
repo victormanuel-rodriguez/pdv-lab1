@@ -14,20 +14,20 @@ stages:
     params:
       params.yaml:
         objetivo.nombre: MedHouseVal
-        rutas.datos_entrada: data/dataset_v1.csv
+        rutas.datos_entrada: data/dataset_v2.csv
         rutas.datos_procesados: data/datos_procesados.csv
     outs:
     - path: data/datos_procesados.csv
       hash: md5
-      md5: 1de64d7671b87bc1e3ca60109d50129d
-      size: 1910089
+      md5: 95100e9792582c9797d461684ac5c98f
+      size: 1909585
   train:
     cmd: python src/entrenamiento.py
     deps:
     - path: data/datos_procesados.csv
       hash: md5
-      md5: 1de64d7671b87bc1e3ca60109d50129d
-      size: 1910089
+      md5: 95100e9792582c9797d461684ac5c98f
+      size: 1909585
     - path: src/entrenamiento.py
       hash: md5
       md5: c1b75d866850f8138870342a42b286c8
@@ -47,6 +47,10 @@ stages:
   evaluate:
     cmd: python src/evaluacion.py
     deps:
+    - path: data/datos_procesados.csv
+      hash: md5
+      md5: 95100e9792582c9797d461684ac5c98f
+      size: 1909585
     - path: models/modelo.pkl
       hash: md5
       md5: 95c4fa5646ab7a237b93d76d0a144fe5
@@ -57,6 +61,7 @@ stages:
       size: 1024
     params:
       params.yaml:
+        objetivo.nombre: MedHouseVal
         rutas.metricas: metrics.json
     outs:
     - path: metrics.json

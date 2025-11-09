@@ -1,5 +1,5 @@
 rutas:
-  datos_entrada: data/dataset_v1.csv
+  datos_entrada: data/dataset_v2.csv
   datos_procesados: data/datos_procesados.csv
   modelo: models/modelo.pkl
   metricas: metrics.json

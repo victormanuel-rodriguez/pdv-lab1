@@ -2,7 +2,6 @@ stages:
   preprocess:
     cmd: python src/preprocesamiento.py
     deps:
-    - data/dataset_v1.csv
     - src/preprocesamiento.py
     params:
     - objetivo.nombre
@@ -26,9 +25,11 @@ stages:
   evaluate:
     cmd: python src/evaluacion.py
     deps:
+    - data/datos_procesados.csv
     - models/modelo.pkl
     - src/evaluacion.py
     params:
+    - objetivo.nombre
     - rutas.metricas
     metrics:
     - metrics.json:
