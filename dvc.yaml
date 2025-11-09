@@ -1,0 +1,35 @@
+stages:
+  preprocess:
+    cmd: python src/preprocesamiento.py
+    deps:
+    - data/dataset_v1.csv
+    - src/preprocesamiento.py
+    params:
+    - objetivo.nombre
+    - rutas.datos_entrada
+    - rutas.datos_procesados
+    outs:
+    - data/datos_procesados.csv
+  train:
+    cmd: python src/entrenamiento.py
+    deps:
+    - data/datos_procesados.csv
+    - src/entrenamiento.py
+    params:
+    - division.random_state
+    - division.test_size
+    - objetivo.nombre
+    - rutas.datos_procesados
+    - rutas.modelo
+    outs:
+    - models/modelo.pkl
+  evaluate:
+    cmd: python src/evaluacion.py
+    deps:
+    - models/modelo.pkl
+    - src/evaluacion.py
+    params:
+    - rutas.metricas
+    metrics:
+    - metrics.json:
+        cache: false

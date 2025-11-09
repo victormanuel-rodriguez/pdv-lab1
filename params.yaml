@@ -1,0 +1,15 @@
+rutas:
+  datos_entrada: data/dataset_v1.csv
+  datos_procesados: data/datos_procesados.csv
+  modelo: models/modelo.pkl
+  metricas: metrics.json
+
+objetivo:
+  nombre: MedHouseVal
+
+division:
+  test_size: 0.2
+  random_state: 42
+
+modelo:
+  tipo: lineal
