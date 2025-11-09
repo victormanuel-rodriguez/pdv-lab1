@@ -3,10 +3,6 @@ stages:
   preprocess:
     cmd: python src/preprocesamiento.py
     deps:
-    - path: data/dataset_v1.csv
-      hash: md5
-      md5: fa9fe4cf24f70b69ac65fb33062ddf34
-      size: 1915795
     - path: src/preprocesamiento.py
       hash: md5
       md5: f9be0f8ed5f81ef9eb18464b4b4600ff
@@ -14,20 +10,20 @@ stages:
     params:
       params.yaml:
         objetivo.nombre: MedHouseVal
-        rutas.datos_entrada: data/dataset_v2.csv
+        rutas.datos_entrada: data/dataset_v3.csv
         rutas.datos_procesados: data/datos_procesados.csv
     outs:
     - path: data/datos_procesados.csv
       hash: md5
-      md5: 95100e9792582c9797d461684ac5c98f
-      size: 1909585
+      md5: eabf1faaec49b47387872687207cf8ea
+      size: 2920588
   train:
     cmd: python src/entrenamiento.py
     deps:
     - path: data/datos_procesados.csv
       hash: md5
-      md5: 95100e9792582c9797d461684ac5c98f
-      size: 1909585
+      md5: eabf1faaec49b47387872687207cf8ea
+      size: 2920588
     - path: src/entrenamiento.py
       hash: md5
       md5: c1b75d866850f8138870342a42b286c8
@@ -42,18 +38,18 @@ stages:
     outs:
     - path: models/modelo.pkl
       hash: md5
-      md5: 95c4fa5646ab7a237b93d76d0a144fe5
+      md5: 515027a5d3d03a92b1114e0dd16d9c92
       size: 431616
   evaluate:
     cmd: python src/evaluacion.py
     deps:
     - path: data/datos_procesados.csv
       hash: md5
-      md5: 95100e9792582c9797d461684ac5c98f
-      size: 1909585
+      md5: eabf1faaec49b47387872687207cf8ea
+      size: 2920588
     - path: models/modelo.pkl
       hash: md5
-      md5: 95c4fa5646ab7a237b93d76d0a144fe5
+      md5: 515027a5d3d03a92b1114e0dd16d9c92
       size: 431616
     - path: src/evaluacion.py
       hash: md5
@@ -66,5 +62,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: c8c3978a4bd55be2922fb1abb2cd5f5a
-      size: 121
+      md5: f61d1bc58df4762aecb89758ebb25be9
+      size: 123
